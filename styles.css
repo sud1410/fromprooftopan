@@ -131,9 +131,15 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 .order-quantity-button:focus-visible { outline: 2px solid var(--cocoa); outline-offset: 2px; }
 .order-quantity { min-width: 18px; text-align: center; font-size: 13px; }
 .order-subtotal { margin: 18px 0; padding-top: 14px; border-top: 1px solid var(--beige); color: var(--espresso); font-size: 14px; font-weight: 700; text-align: right; }
-.order-instagram-button { border: 0; }
-.order-instagram-button:disabled { opacity: .48; cursor: not-allowed; transform: none; }
-.order-builder-status { min-height: 1.5em; margin: 13px 0 0; }
+.order-channel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.order-channel-button { width: 100%; border: 0; justify-content: space-between; text-align: left; }
+.order-channel-button.button-outline { border: 1px solid rgba(79, 101, 69, .45); }
+.order-channel-button:disabled { opacity: .48; cursor: not-allowed; transform: none; }
+.order-builder-status { display: grid; gap: 4px; margin: 13px 0 0; }
+.order-builder-status p { margin: 0; }
+.order-builder-status p + p { padding-left: 10px; border-left: 2px solid rgba(124, 154, 99, .55); }
+.order-builder-status strong { color: var(--espresso); }
+@media (max-width: 620px) { .order-channel-actions { grid-template-columns: 1fr; } }
 .order-message-fallback { width: 100%; min-height: 110px; margin-top: 14px; padding: 12px; border: 1px solid var(--beige); background: white; color: var(--espresso); font: 13px/1.5 var(--sans); resize: vertical; }
 .menu-order-link { gap: 9px; }
 .menu-preview { display: grid; grid-template-columns: .78fr 1.22fr; align-items: stretch; gap: 18px; padding: 0; border: 0; background: transparent; }

@@ -161,14 +161,35 @@ if (orderBuilder) {
   const orderSummary = orderBuilder.querySelector("#order-summary");
   const emptyMessage = orderBuilder.querySelector("#order-empty");
   const subtotal = orderBuilder.querySelector("#order-subtotal");
-  const orderButton = orderBuilder.querySelector("#order-instagram");
+  const orderInstagramButton = orderBuilder.querySelector("#order-instagram");
+  const orderWhatsAppButton = orderBuilder.querySelector("#order-whatsapp");
   const orderStatus = orderBuilder.querySelector("#order-builder-status");
+  const orderStatusMain = orderBuilder.querySelector("#order-status-main");
+  const orderStatusInstagram = orderBuilder.querySelector("#order-status-instagram");
+  const orderStatusWhatsApp = orderBuilder.querySelector("#order-status-whatsapp");
   const messageFallback = orderBuilder.querySelector("#order-message-fallback");
   const floatingOrderCount = document.querySelector("#menu-order-count");
   const cartToast = document.querySelector("#cart-toast");
+  const menuOrderLink = document.querySelector("#menu-order-link");
+  const menuOrderArrow = document.querySelector("#menu-order-arrow");
   const selectedItems = new Map();
   let cartToastTimer;
   const formatPrice = (amount) => `₹${amount.toLocaleString("en-IN")}`;
+
+  const updateMenuOrderDirection = () => {
+    if (!menuOrderLink || !menuOrderArrow) return;
+
+    const orderTop = orderBuilder.getBoundingClientRect().top;
+    const orderIsAboveViewport = orderTop < 0;
+    menuOrderArrow.textContent = orderIsAboveViewport ? "↑" : "↓";
+    menuOrderLink.setAttribute("aria-label", orderIsAboveViewport
+      ? "Scroll up to your order summary"
+      : "Scroll down to your order summary");
+  };
+
+  window.addEventListener("scroll", updateMenuOrderDirection, { passive: true });
+  window.addEventListener("resize", updateMenuOrderDirection);
+  updateMenuOrderDirection();
 
   const showCartToast = () => {
     window.clearTimeout(cartToastTimer);
@@ -248,7 +269,13 @@ if (orderBuilder) {
     emptyMessage.hidden = items.length > 0;
     subtotal.hidden = items.length === 0;
     subtotal.textContent = `Menu subtotal (delivery not included): ${formatPrice(total)}`;
-    orderButton.disabled = items.length === 0;
+    orderInstagramButton.disabled = items.length === 0;
+    orderWhatsAppButton.disabled = items.length === 0;
+    orderStatusMain.textContent = items.length
+      ? "Choose one way to send your enquiry:"
+      : "Add items to begin. Your order will be an enquiry, not a confirmed booking.";
+    orderStatusInstagram.hidden = items.length === 0;
+    orderStatusWhatsApp.hidden = items.length === 0;
     if (floatingOrderCount) floatingOrderCount.textContent = `Your order · ${boxCount}`;
     messageFallback.hidden = true;
   };
@@ -279,20 +306,25 @@ if (orderBuilder) {
     else selectedItems.set(control.dataset.key, item);
 
     renderOrder();
-    orderStatus.textContent = selectedItems.size
-      ? "Your selection has been updated."
+    orderStatusMain.textContent = selectedItems.size
+      ? "Your selection has been updated. Choose one way to send:" 
       : "Your selection is empty. Choose box sizes above to add items.";
+    orderStatusInstagram.hidden = selectedItems.size === 0;
+    orderStatusWhatsApp.hidden = selectedItems.size === 0;
   });
 
-  orderButton.addEventListener("click", async () => {
+  orderInstagramButton.addEventListener("click", async () => {
     if (selectedItems.size === 0) return;
 
     const message = createOrderMessage();
-    const instagramChatUrl = "https://www.instagram.com/direct/t/17853182388603242/";
-    let copied = false;
+    const instagramDmUrl = "https://ig.me/m/fromprooftopan";
 
-    // Ask for clipboard permission first, so the prompt appears on this page
-    // before the user is sent to Instagram.
+    orderStatusMain.textContent = "Instagram, 2 steps:";
+    orderStatusInstagram.hidden = false;
+    orderStatusWhatsApp.hidden = true;
+    orderStatusInstagram.textContent = "Step 1: Copy your order. Step 2: Open Instagram, paste it into the chat, then press Send.";
+
+    let copied = false;
     try {
       await navigator.clipboard.writeText(message);
       copied = true;
@@ -303,14 +335,28 @@ if (orderBuilder) {
       messageFallback.select();
     }
 
-    orderStatus.textContent = copied
-      ? "Your order is copied. Paste it into the Instagram chat to send your enquiry."
-      : "Clipboard access wasn’t available, so copy the selected order text below and paste it into the Instagram chat.";
+    orderStatusMain.textContent = copied
+      ? "Instagram, next:"
+      : "Instagram, clipboard unavailable:";
+    orderStatusInstagram.hidden = false;
+    orderStatusWhatsApp.hidden = true;
+    orderStatusInstagram.textContent = copied
+      ? "Step 1 is complete: your order is copied. Step 2: Paste it into the chat, then press Send."
+      : "The order text is selected below. Copy it, open Instagram, paste it into the chat, then press Send.";
 
-    // Open Instagram only after the permission step is finished.
-    // Open Instagram in a new tab only; this page stays as it is.
-    // (No "noopener" feature here: it makes window.open return null even when it works.)
-    const instagramWindow = window.open(instagramChatUrl, "_blank");
-    if (instagramWindow) instagramWindow.opener = null;
+    window.location.assign(instagramDmUrl);
+  });
+
+  orderWhatsAppButton.addEventListener("click", () => {
+    if (selectedItems.size === 0) return;
+
+    const message = createOrderMessage();
+    const whatsappUrl = `https://wa.me/918019285721?text=${encodeURIComponent(message)}`;
+
+    orderStatusMain.textContent = "WhatsApp, next:";
+    orderStatusInstagram.hidden = true;
+    orderStatusWhatsApp.hidden = false;
+    orderStatusWhatsApp.textContent = "Your order is filled in. Review it in WhatsApp, then press Send.";
+    window.location.assign(whatsappUrl);
   });
 }

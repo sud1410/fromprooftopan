@@ -150,8 +150,15 @@
         <ul class="order-summary" id="order-summary" aria-label="Selected menu items"></ul>
         <p class="order-subtotal" id="order-subtotal" hidden></p>
         <textarea class="order-message-fallback" id="order-message-fallback" aria-label="Order message to copy manually" readonly hidden></textarea>
-        <button class="button button-dark order-instagram-button" id="order-instagram" type="button" disabled>Copy order &amp; open Instagram chat <span aria-hidden="true">↗</span></button>
-        <p class="order-builder-status" id="order-builder-status" role="status" aria-live="polite">Add items to begin. Your order will be an enquiry, not a confirmed booking.</p>
+        <div class="order-channel-actions">
+          <button class="button button-dark order-channel-button" id="order-instagram" type="button" disabled>Copy order &amp; open Instagram <span aria-hidden="true">↗</span></button>
+          <button class="button button-outline order-channel-button" id="order-whatsapp" type="button" disabled>Send order on WhatsApp <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="order-builder-status" id="order-builder-status" role="status" aria-live="polite">
+          <p id="order-status-main">Add items to begin. Your order will be an enquiry, not a confirmed booking.</p>
+          <p id="order-status-instagram" hidden><strong>Instagram:</strong> Copy the order, paste it into the chat, then press Send.</p>
+          <p id="order-status-whatsapp" hidden><strong>WhatsApp:</strong> Your order will open filled in. Review it, then press Send.</p>
+        </div>
       </div>
     </section>
     <section class="page-cta page-width"><p class="eyebrow">Questions or ready to order?</p><h2>We’d love to <em>hear from you.</em></h2><a class="text-link" href="contact.html">Contact the bakery <span aria-hidden="true">→</span></a></section>
@@ -164,7 +171,7 @@
       <circle class="instagram-flash" cx="17.5" cy="6.8" r="1"/>
     </svg>
   </button>
-  <a class="floating-order menu-order-link" href="#order-builder"><span class="order-dot" aria-hidden="true"></span><span id="menu-order-count">Your order · 0</span><span aria-hidden="true">↓</span></a>
+  <a class="floating-order menu-order-link" id="menu-order-link" href="#order-builder"><span class="order-dot" aria-hidden="true"></span><span id="menu-order-count">Your order · 0</span><span id="menu-order-arrow" aria-hidden="true">↓</span></a>
   <aside class="welcome-note" id="welcome-note" aria-labelledby="welcome-title" hidden>
     <button class="welcome-close" type="button" aria-label="Close Instagram pop-up">×</button>
     <p class="eyebrow">Follow along</p>
