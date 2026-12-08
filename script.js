@@ -90,16 +90,12 @@ const lightbox = document.querySelector("#gallery-lightbox");
 
 if (lightbox) {
   const lightboxImage = lightbox.querySelector(".lightbox-image");
-  const lightboxCaption = lightbox.querySelector(".lightbox-caption");
 
   document.querySelectorAll(".lightbox-trigger").forEach((button) => {
     button.addEventListener("click", () => {
       const image = button.querySelector("img");
-      const figure = button.closest("figure");
-      const figcaption = figure.querySelector("figcaption");
       lightboxImage.src = image.src;
       lightboxImage.alt = image.alt;
-      lightboxCaption.textContent = figcaption ? `${image.alt} · ${figcaption.textContent}` : image.alt;
       lightbox.showModal();
     });
   });
